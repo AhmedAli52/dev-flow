@@ -3,387 +3,41 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>DevFlow — Where Projects Live</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=DM+Sans:wght@300;400;500&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/landing.css">
+<title>DevFlow: a task board by Ahmed Ali</title>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;600&family=IBM+Plex+Sans:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="./landing.css">
 </head>
 <body>
+<div class="wrap">
+  <header><strong>devflow<i>_</i></strong><a href="https://github.com/AhmedAli52/dev-flow">source</a></header>
 
-<!-- Custom cursor -->
-<div class="cursor" id="cursor"></div>
-<div class="cursor-follower" id="cursor-follower"></div>
-
-<!-- Noise texture overlay -->
-<div class="noise"></div>
-
-<!-- NAVBAR -->
-<nav class="navbar" id="navbar">
-  <div class="nav-logo">
-    <span class="nav-logo-symbol">⚡</span>
-    <span class="nav-logo-text">DevFlow</span>
-  </div>
-  <div class="nav-links">
-    <a href="#features" class="nav-link">Features</a>
-    <a href="#how" class="nav-link">How it works</a>
-    <a href="#stack" class="nav-link">Tech Stack</a>
-  </div>
-  <a href="app.html" class="nav-cta">
-    <span>Launch App</span>
-    <svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M2 7h10M7 2l5 5-5 5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
-  </a>
-</nav>
-
-<!-- HERO -->
-<section class="hero" id="hero">
-  <div class="hero-bg">
-    <div class="hero-grid"></div>
-    <div class="glow glow-1"></div>
-    <div class="glow glow-2"></div>
-    <div class="glow glow-3"></div>
-  </div>
-
-  <div class="hero-content">
-    <div class="hero-badge">
-      <span class="badge-dot"></span>
-      <span>AI-Powered · Built for Developers</span>
+  <main>
+    <div class="hero">
+      <h1>A task board that stays in your browser.</h1>
+      <p class="lead">I built DevFlow to plan small projects without an account on someone else's server. Drag a task across four columns. Ask the assistant what to do next.</p>
+      <div class="actions"><a class="button" href="./app.html">Open the board</a><span>Click "Try the demo" on the sign-in screen.</span></div>
     </div>
-    <h1 class="hero-title">
-      <span class="hero-title-line" data-delay="0">Where great</span>
-      <span class="hero-title-line italic" data-delay="100">software</span>
-      <span class="hero-title-line" data-delay="200">gets built.</span>
-    </h1>
-    <p class="hero-sub">
-      A production-grade project management platform with AI assistance,<br>
-      Kanban workflows, and persistent offline storage — built by developers, for developers.
-    </p>
-    <div class="hero-actions">
-      <a href="app.html" class="btn-hero-primary">
-        <span>Start Building</span>
-        <div class="btn-arrow">→</div>
-      </a>
-      <div class="hero-stats">
-        <div class="hero-stat">
-          <span class="hero-stat-num">∞</span>
-          <span class="hero-stat-label">Projects</span>
-        </div>
-        <div class="hero-stat-divider"></div>
-        <div class="hero-stat">
-          <span class="hero-stat-num">0ms</span>
-          <span class="hero-stat-label">Latency</span>
-        </div>
-        <div class="hero-stat-divider"></div>
-        <div class="hero-stat">
-          <span class="hero-stat-num">AI</span>
-          <span class="hero-stat-label">Powered</span>
-        </div>
-      </div>
-    </div>
-  </div>
 
-  <!-- Floating UI preview cards -->
-  <div class="hero-float-cards">
-    <div class="float-card float-card-1" data-float="1">
-      <div class="fc-dot green"></div>
-      <div class="fc-content">
-        <div class="fc-label">In Progress</div>
-        <div class="fc-title">Implement JWT auth</div>
-        <div class="fc-tag high">High Priority</div>
-      </div>
+    <div class="board" aria-label="Illustration of the board">
+      <div class="col"><h3>todo</h3><div class="card">Write release notes<em class="low">low</em></div><div class="card">Add keyboard shortcuts<em class="medium">medium</em></div></div>
+      <div class="col"><h3>in-progress</h3><div class="card">Fix drag on touch screens<em class="high">high</em></div></div>
+      <div class="col"><h3>review</h3><div class="card">Rate limit the assistant<em class="medium">medium</em></div></div>
+      <div class="col"><h3>done</h3><div class="card">Try the assistant<em class="high">high</em></div></div>
     </div>
-    <div class="float-card float-card-2" data-float="2">
-      <div class="fc-icon">🤖</div>
-      <div class="fc-content">
-        <div class="fc-label">DevFlow AI</div>
-        <div class="fc-title">Gemini 2.0 Flash</div>
-        <div class="fc-active">
-          <span class="fc-active-dot"></span>Active
-        </div>
-      </div>
-    </div>
-    <div class="float-card float-card-3" data-float="3">
-      <div class="fc-stat-val">87%</div>
-      <div class="fc-stat-bar">
-        <div class="fc-stat-fill" style="width:87%"></div>
-      </div>
-      <div class="fc-label">Sprint Complete</div>
-    </div>
-    <div class="float-card float-card-4" data-float="4">
-      <div class="fc-avatars">
-        <div class="fc-av" style="background:#6c63ff">AR</div>
-        <div class="fc-av" style="background:#ec4899">DK</div>
-        <div class="fc-av" style="background:#06b6d4">MJ</div>
-      </div>
-      <div class="fc-content">
-        <div class="fc-label">Team Active</div>
-        <div class="fc-title">3 collaborators</div>
-      </div>
-    </div>
-  </div>
 
-  <div class="hero-scroll-hint">
-    <div class="scroll-line"></div>
-    <span>Scroll to explore</span>
-  </div>
-</section>
+    <section>
+      <h2>// how it works</h2>
+      <dl>
+        <dt>Your data</dt><dd>Projects and tasks are saved in IndexedDB on your device. Accounts are local to one browser, so this is not server-side sign-in.</dd>
+        <dt>Writes in order</dt><dd>A small observable store runs saves one at a time, so fast clicks do not overwrite each other.</dd>
+        <dt>Layers</dt><dd>React views, business rules and storage live apart. The rules know nothing about IndexedDB.</dd>
+        <dt>Assistant</dt><dd>Add your own Gemini key and it answers using a short summary of your board. The key goes only to Google. Without a key it runs in demo mode.</dd>
+        <dt>Stack</dt><dd>React and Vite, hosted on GitHub Pages.</dd>
+      </dl>
+    </section>
+  </main>
 
-<!-- MARQUEE STRIP -->
-<div class="marquee-strip">
-  <div class="marquee-track">
-    <span>Kanban Board</span><span class="marquee-dot">✦</span>
-    <span>AI Assistant</span><span class="marquee-dot">✦</span>
-    <span>IndexedDB Storage</span><span class="marquee-dot">✦</span>
-    <span>Sprint Planning</span><span class="marquee-dot">✦</span>
-    <span>Gemini 2.0 Flash</span><span class="marquee-dot">✦</span>
-    <span>Real-time Stats</span><span class="marquee-dot">✦</span>
-    <span>Offline First</span><span class="marquee-dot">✦</span>
-    <span>MVC Architecture</span><span class="marquee-dot">✦</span>
-    <span>Kanban Board</span><span class="marquee-dot">✦</span>
-    <span>AI Assistant</span><span class="marquee-dot">✦</span>
-    <span>IndexedDB Storage</span><span class="marquee-dot">✦</span>
-    <span>Sprint Planning</span><span class="marquee-dot">✦</span>
-    <span>Gemini 2.0 Flash</span><span class="marquee-dot">✦</span>
-    <span>Real-time Stats</span><span class="marquee-dot">✦</span>
-    <span>Offline First</span><span class="marquee-dot">✦</span>
-    <span>MVC Architecture</span><span class="marquee-dot">✦</span>
-  </div>
+  <footer><span>Built by Ahmed Ali</span><a href="https://github.com/AhmedAli52">github.com/AhmedAli52</a></footer>
 </div>
-
-<!-- FEATURES -->
-<section class="features-section" id="features">
-  <div class="section-label">
-    <span class="label-line"></span>
-    <span>Core Features</span>
-  </div>
-  <h2 class="section-title">Everything a full-stack<br><em>developer needs</em></h2>
-
-  <div class="features-grid">
-
-    <div class="feature-card feature-large reveal">
-      <div class="feature-card-bg" style="--fc-color:#6c63ff"></div>
-      <div class="feature-number">01</div>
-      <div class="feature-icon-big">📊</div>
-      <h3>Intelligent Dashboard</h3>
-      <p>Real-time project health, task velocity, completion rates, and priority heatmaps — all in a single glance.</p>
-      <div class="feature-tags">
-        <span>Live Stats</span><span>Progress Rings</span><span>Velocity</span>
-      </div>
-    </div>
-
-    <div class="feature-card reveal" style="--delay:100ms">
-      <div class="feature-card-bg" style="--fc-color:#06b6d4"></div>
-      <div class="feature-number">02</div>
-      <div class="feature-icon-big">📋</div>
-      <h3>Kanban Board</h3>
-      <p>4-column Kanban with drag-to-add, priority badges, and per-project color coding.</p>
-    </div>
-
-    <div class="feature-card reveal" style="--delay:200ms">
-      <div class="feature-card-bg" style="--fc-color:#ec4899"></div>
-      <div class="feature-number">03</div>
-      <div class="feature-icon-big">🤖</div>
-      <h3>AI Assistant</h3>
-      <p>Gemini 2.0 Flash integration with workspace context — plans sprints, reviews code, debugs strategies.</p>
-    </div>
-
-    <div class="feature-card reveal" style="--delay:0ms">
-      <div class="feature-card-bg" style="--fc-color:#f59e0b"></div>
-      <div class="feature-number">04</div>
-      <div class="feature-icon-big">🗂️</div>
-      <h3>Project Hub</h3>
-      <p>Color-coded projects with progress tracking, team avatars, and per-project task filters.</p>
-    </div>
-
-    <div class="feature-card feature-large reveal" style="--delay:100ms">
-      <div class="feature-card-bg" style="--fc-color:#22c55e"></div>
-      <div class="feature-number">05</div>
-      <div class="feature-icon-big">⚡</div>
-      <h3>Offline-First Database</h3>
-      <p>IndexedDB powers a real persistent database layer — all your data survives browser restarts, works without internet, with a Repository pattern abstraction on top.</p>
-      <div class="feature-tags">
-        <span>IndexedDB</span><span>Persistent</span><span>Offline</span>
-      </div>
-    </div>
-
-    <div class="feature-card reveal" style="--delay:200ms">
-      <div class="feature-card-bg" style="--fc-color:#8b5cf6"></div>
-      <div class="feature-number">06</div>
-      <div class="feature-icon-big">🔐</div>
-      <h3>Auth System</h3>
-      <p>Login, register, and persistent sessions — full user authentication with data isolation.</p>
-    </div>
-
-  </div>
-</section>
-
-<!-- HOW IT WORKS -->
-<section class="how-section" id="how">
-  <div class="section-label">
-    <span class="label-line"></span>
-    <span>How It Works</span>
-  </div>
-  <h2 class="section-title">From zero to shipped<br><em>in minutes</em></h2>
-
-  <div class="steps-container">
-    <div class="step reveal">
-      <div class="step-num">01</div>
-      <div class="step-content">
-        <h3>Sign In or Register</h3>
-        <p>Create your account or use the demo credentials. Your workspace is private and fully isolated — data persists across sessions via IndexedDB.</p>
-      </div>
-      <div class="step-visual">
-        <div class="step-card">
-          <div style="font-size:11px;color:#9898b0;margin-bottom:.5rem">Demo Access</div>
-          <div style="font-size:13px;color:#e8e8f0;font-weight:500">demo@devflow.io</div>
-          <div style="font-size:13px;color:#6c63ff;margin-top:.3rem">demo1234</div>
-        </div>
-      </div>
-    </div>
-    <div class="step-connector reveal"></div>
-
-    <div class="step reveal">
-      <div class="step-num">02</div>
-      <div class="step-content">
-        <h3>Create Projects & Tasks</h3>
-        <p>Set up color-coded projects, then populate them with tasks — assign priorities (high/medium/low), statuses, due dates, and descriptions.</p>
-      </div>
-      <div class="step-visual">
-        <div class="step-card">
-          <div class="mini-kanban">
-            <div class="mk-col"><div class="mk-dot" style="background:#5a5a72"></div><span>To Do</span></div>
-            <div class="mk-col"><div class="mk-dot" style="background:#f59e0b"></div><span>In Progress</span></div>
-            <div class="mk-col"><div class="mk-dot" style="background:#22c55e"></div><span>Done</span></div>
-          </div>
-        </div>
-      </div>
-    </div>
-    <div class="step-connector reveal"></div>
-
-    <div class="step reveal">
-      <div class="step-num">03</div>
-      <div class="step-content">
-        <h3>Activate AI Assistant</h3>
-        <p>Add your Gemini API key in Settings and the AI becomes context-aware — it knows your projects, task counts, and priorities to give precise advice.</p>
-      </div>
-      <div class="step-visual">
-        <div class="step-card ai-card">
-          <div class="ai-bubble">
-            <span class="ai-bubble-dot"></span>
-            <span>Planning sprint 3...</span>
-          </div>
-          <div class="ai-response">Suggested: 8 tasks across 3 epics</div>
-        </div>
-      </div>
-    </div>
-    <div class="step-connector reveal"></div>
-
-    <div class="step reveal">
-      <div class="step-num">04</div>
-      <div class="step-content">
-        <h3>Ship & Iterate</h3>
-        <p>Track completion rates, move cards across Kanban, check the dashboard for velocity insights, and keep shipping — everything stays in sync automatically.</p>
-      </div>
-      <div class="step-visual">
-        <div class="step-card">
-          <div class="progress-demo">
-            <div style="display:flex;justify-content:space-between;font-size:11px;color:#9898b0;margin-bottom:.4rem"><span>Sprint 4</span><span>87%</span></div>
-            <div style="height:4px;background:#2a2a3a;border-radius:99px;overflow:hidden"><div style="width:87%;height:100%;background:linear-gradient(90deg,#6c63ff,#a78bfa);border-radius:99px"></div></div>
-          </div>
-        </div>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- TECH STACK -->
-<section class="stack-section" id="stack">
-  <div class="section-label">
-    <span class="label-line"></span>
-    <span>Architecture</span>
-  </div>
-  <h2 class="section-title">Built like a real<br><em>production app</em></h2>
-
-  <div class="stack-grid">
-    <div class="stack-item reveal">
-      <div class="stack-layer">Frontend</div>
-      <div class="stack-tech">Vanilla JS</div>
-      <div class="stack-desc">Zero frameworks, zero dependencies — pure MVC pattern with a component-style render system</div>
-      <div class="stack-badge" style="background:rgba(245,158,11,.1);color:#fbbf24">No Build Step</div>
-    </div>
-    <div class="stack-item reveal" style="--delay:100ms">
-      <div class="stack-layer">Database</div>
-      <div class="stack-tech">IndexedDB</div>
-      <div class="stack-desc">Repository pattern abstraction over IndexedDB — real async CRUD with full data persistence</div>
-      <div class="stack-badge" style="background:rgba(34,197,94,.1);color:#4ade80">Offline First</div>
-    </div>
-    <div class="stack-item reveal" style="--delay:200ms">
-      <div class="stack-layer">AI Layer</div>
-      <div class="stack-tech">Gemini 2.0</div>
-      <div class="stack-desc">Gemini 2.0 Flash API with system-level workspace context injection per request</div>
-      <div class="stack-badge" style="background:rgba(108,99,255,.1);color:#a78bfa">Context-Aware</div>
-    </div>
-    <div class="stack-item reveal" style="--delay:300ms">
-      <div class="stack-layer">Auth</div>
-      <div class="stack-tech">Session DB</div>
-      <div class="stack-desc">Persistent session management with IndexedDB — multi-user data isolation</div>
-      <div class="stack-badge" style="background:rgba(6,182,212,.1);color:#67e8f9">Secure</div>
-    </div>
-    <div class="stack-item reveal" style="--delay:400ms">
-      <div class="stack-layer">Pattern</div>
-      <div class="stack-tech">MVC + Repo</div>
-      <div class="stack-desc">Model-View-Controller with Repository pattern for clean data access separation</div>
-      <div class="stack-badge" style="background:rgba(236,72,153,.1);color:#f472b6">Clean Code</div>
-    </div>
-    <div class="stack-item reveal" style="--delay:500ms">
-      <div class="stack-layer">Styling</div>
-      <div class="stack-tech">CSS3</div>
-      <div class="stack-desc">CSS custom properties system with dark theme, animations, and mobile-responsive layouts</div>
-      <div class="stack-badge" style="background:rgba(139,92,246,.1);color:#c4b5fd">System Design</div>
-    </div>
-  </div>
-</section>
-
-<!-- CTA SECTION -->
-<section class="cta-section">
-  <div class="cta-glow"></div>
-  <div class="cta-content reveal">
-    <div class="section-label" style="justify-content:center">
-      <span class="label-line"></span>
-      <span>Ready to ship?</span>
-      <span class="label-line"></span>
-    </div>
-    <h2 class="cta-title">Start managing your projects<br><em>the right way.</em></h2>
-    <p class="cta-sub">No setup. No install. Just open and build.</p>
-    <a href="app.html" class="btn-hero-primary cta-btn">
-      <span>Launch DevFlow</span>
-      <div class="btn-arrow">→</div>
-    </a>
-    <div class="cta-hint">Demo: demo@devflow.io / demo1234</div>
-  </div>
-</section>
-
-<!-- FOOTER -->
-<footer class="footer">
-  <div class="footer-top">
-    <div class="footer-brand">
-      <span class="nav-logo-symbol">⚡</span>
-      <span class="nav-logo-text">DevFlow</span>
-    </div>
-    <div class="footer-links">
-      <a href="#features">Features</a>
-      <a href="#how">How it Works</a>
-      <a href="#stack">Tech Stack</a>
-      <a href="app.html">Launch App</a>
-    </div>
-  </div>
-  <div class="footer-bottom">
-    <span>© 2026 DevFlow — Built with Gemini 2.0 Flash + IndexedDB</span>
-    <span class="footer-tech">
-      <span class="mono">MVC</span> · <span class="mono">Repository Pattern</span> · <span class="mono">Offline-First</span>
-    </span>
-  </div>
-</footer>
-
-<script src="js/landing.js"></script>
 </body>
 </html>

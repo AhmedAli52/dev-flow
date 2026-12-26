@@ -1,0 +1,25 @@
+:root{--bg:#121412;--panel:#1a1d1a;--line:#2c312c;--text:#e9ede6;--soft:#9ba398;--lime:#b7e34b}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--bg);color:var(--text);font:16px/1.65 'IBM Plex Sans',system-ui,sans-serif}
+.wrap{max-width:1040px;margin:0 auto;padding:0 24px}
+a{color:inherit}
+header,footer{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;padding:24px 0;font:400 14px 'IBM Plex Mono',monospace}
+header strong{font-size:18px}
+header i{color:var(--lime);font-style:normal}
+.hero{text-align:center;padding:64px 0 48px}
+h1{font:600 clamp(30px,4.6vw,48px)/1.15 'IBM Plex Mono',monospace;max-width:18ch;margin:0 auto 20px}
+.lead{color:var(--soft);max-width:58ch;margin:0 auto}
+.actions{display:flex;justify-content:center;align-items:center;gap:20px;flex-wrap:wrap;margin-top:28px;color:var(--soft);font-size:14px}
+.button{background:var(--lime);color:#121412;text-decoration:none;font:600 15px 'IBM Plex Mono',monospace;padding:12px 20px;border-radius:4px}
+.board{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:16px}
+.col h3{font:400 13px 'IBM Plex Mono',monospace;color:var(--soft);margin-bottom:12px}
+.card{background:var(--bg);border:1px solid var(--line);border-radius:6px;padding:12px;margin-bottom:10px;font-size:14px}
+.card em{display:block;font:400 12px 'IBM Plex Mono',monospace;margin-top:8px}
+.low{color:#8fd3a8}.medium{color:#f0c465}.high{color:#f28b82}
+section{padding:72px 0 56px}
+h2{font:400 16px 'IBM Plex Mono',monospace;color:var(--lime);margin-bottom:20px}
+dl{display:grid;grid-template-columns:200px 1fr;border-top:1px solid var(--line)}
+dt,dd{padding:16px 0;border-bottom:1px solid var(--line)}
+dt{font:600 14px 'IBM Plex Mono',monospace;padding-right:16px}
+dd{color:var(--soft)}
+@media(max-width:760px){.board{grid-template-columns:repeat(2,1fr)}dl{grid-template-columns:1fr}dt{border:0;padding-bottom:0}dd{padding-top:4px}.hero{padding:40px 0 32px}}

@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>DevFlow: a task board by Ahmed Ali</title>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;600&family=IBM+Plex+Sans:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="./landing.css">
+</head>
+<body>
+<div class="wrap">
+  <header><strong>devflow<i>_</i></strong><a href="https://github.com/AhmedAli52/dev-flow">source</a></header>
+
+  <main>
+    <div class="hero">
+      <h1>A task board that stays in your browser.</h1>
+      <p class="lead">I built DevFlow to plan small projects without an account on someone else's server. Drag a task across four columns. Ask the assistant what to do next.</p>
+      <div class="actions"><a class="button" href="./app.html">Open the board</a><span>Click "Try the demo" on the sign-in screen.</span></div>
+    </div>
+
+    <div class="board" aria-label="Illustration of the board">
+      <div class="col"><h3>todo</h3><div class="card">Write release notes<em class="low">low</em></div><div class="card">Add keyboard shortcuts<em class="medium">medium</em></div></div>
+      <div class="col"><h3>in-progress</h3><div class="card">Fix drag on touch screens<em class="high">high</em></div></div>
+      <div class="col"><h3>review</h3><div class="card">Rate limit the assistant<em class="medium">medium</em></div></div>
+      <div class="col"><h3>done</h3><div class="card">Try the assistant<em class="high">high</em></div></div>
+    </div>
+
+    <section>
+      <h2>// how it works</h2>
+      <dl>
+        <dt>Your data</dt><dd>Projects and tasks are saved in IndexedDB on your device. Accounts are local to one browser, so this is not server-side sign-in.</dd>
+        <dt>Writes in order</dt><dd>A small observable store runs saves one at a time, so fast clicks do not overwrite each other.</dd>
+        <dt>Layers</dt><dd>React views, business rules and storage live apart. The rules know nothing about IndexedDB.</dd>
+        <dt>Assistant</dt><dd>Add your own Gemini key and it answers using a short summary of your board. The key goes only to Google. Without a key it runs in demo mode.</dd>
+        <dt>Stack</dt><dd>React and Vite, hosted on GitHub Pages.</dd>
+      </dl>
+    </section>
+  </main>
+
+  <footer><span>Built by Ahmed Ali</span><a href="https://github.com/AhmedAli52">github.com/AhmedAli52</a></footer>
+</div>
+</body>
+</html>
